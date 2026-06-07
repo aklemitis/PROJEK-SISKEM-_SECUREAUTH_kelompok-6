@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureAuth - Portal Autentikasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="auth-badge">SISTEM KRIPTOGRAFI MANDIRI</div>
+      <h1>SecureAuth</h1>
+      <p class="subtitle">Modul Autentikasi Keamanan Berbasis Protokol Argon2id</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="register">Registrasi Akun</button>
+      <button class="tab" data-tab="login">Login Masuk</button>
+    </div>
+
+    <section id="register" class="tab-content active">
+      <div class="form-group">
+        <label for="reg-username">Username</label>
+        <input type="text" id="reg-username" placeholder="Masukkan ID pengguna..." autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password">Password Utama</label>
+        <div class="pwd-wrap">
+          <input type="text" id="reg-password" placeholder="Memuat password saran..." />
+          <button type="button" class="toggle-eye" data-target="reg-password" title="Lihat password">👁</button>
+        </div>
+      </div>
+
+     <div id="ask-suggested" class="ask-box" hidden>
+       <div class="panel-body">
+         <p class="panel-title"> 
+          <img src="icon_lampu.png" alt="Lampu" class="img-icon-title">
+          Password Kriptografi
+         </p>
+         <p class="panel-desc">Sistem mendeteksi password saran yang di-generate aman oleh server. Gunakan string ini?</p>
+       </div>
+      <div class="panel-actions">
+       <button type="button" id="btn-use-suggested" class="btn-blue">Ya, Gunakan</button>
+       <button type="button" id="btn-own-password" class="btn-outline">Isi Manual</button>
+       <button type="button" id="btn-refresh-suggested" class="btn-icon" title="Ganti kombinasi acak">
+       <img src="icon_reset.png" alt="refresh" class="img-icon-btn">
+       </button>
+      </div>
+     </div>
+      <div class="meter" id="meter" hidden>
+        <div class="meter-header">
+          <span id="meter-label">Kekuatan: -</span>
+          <span id="meter-score">0/100</span>
+        </div>
+        <div class="meter-bar"><div id="meter-fill"></div></div>
+        <p id="meter-warning" class="meter-warning"></p>
+      </div>
+
+      <button id="btn-register" class="btn-main">Proses Pendaftaran</button>
+      <div id="reg-result" class="result"></div>
+    </section>
+
+    <section id="login" class="tab-content">
+      <div class="form-group">
+        <label for="log-username">Username</label>
+        <input type="text" id="log-username" placeholder="ID Pengguna Anda..." autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label for="log-password">Password</label>
+        <div class="pwd-wrap">
+          <input type="password" id="log-password" placeholder="••••••••" />
+          <button type="button" class="toggle-eye" data-target="log-password" title="Lihat password">👁</button>
+        </div>
+      </div>
+
+      <button id="btn-login" class="btn-main">Verifikasi Kredensial</button>
+      <div id="log-result" class="result"></div>
+    </section>
+
+    <footer>
+      <p>Laboratorium Keamanan Komputer & Jaringan &bull; Data tersimpan aman via format JSON</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

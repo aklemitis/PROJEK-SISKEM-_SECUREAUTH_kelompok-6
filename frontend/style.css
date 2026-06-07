@@ -1,0 +1,344 @@
+/* ===== ARCHITECTURE & RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  --bg-workspace: #f8fafc;        /* Abu-abu terang korporat resmi */
+  --bg-panel: #ffffff;            /* Putih bersih formal */
+  --text-dark: #0f172a;           /* Navy pekat untuk teks utama */
+  --text-gray: #475569;           /* Slate untuk deskripsi */
+  --text-muted: #94a3b8;          /* Batuan ringan */
+  
+  /* Tema Biru Safir Resmi */
+  --blue-primary: #1e3a8a;        /* Deep Navy Blue */
+  --blue-accent: #2563eb;         /* Royal Blue Elegan */
+  --blue-light: #eff6ff;          /* Highlight latar belakang biru */
+  --border-subtle: #e2e8f0;       /* Garis pemisah abu tipis */
+}
+
+body {
+  background-color: var(--bg-workspace);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ===== MAIN CARD CONTAINER ===== */
+.container {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.auth-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--blue-accent);
+  background-color: var(--blue-light);
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--text-gray);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* ===== TAB NAVIGATION ===== */
+.tabs {
+  display: flex;
+  border-bottom: 2px solid var(--border-subtle);
+  margin-bottom: 28px;
+}
+
+.tab {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 12px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: center;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--blue-accent);
+}
+
+.tab.active {
+  color: var(--blue-primary);
+  border-bottom: 2px solid var(--blue-primary);
+}
+
+/* Tab Content Visibility Controller */
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ===== INPUTS & FORMS ===== */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-gray);
+  margin-bottom: 6px;
+}
+
+input[type="text"], input[type="password"] {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: var(--text-dark);
+  padding: 12px 14px;
+  font-size: 14px;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus {
+  border-color: var(--blue-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.pwd-wrap {
+  position: relative;
+}
+
+.toggle-eye {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.toggle-eye:hover {
+  color: var(--text-dark);
+}
+
+/* ===== DIALOG BOX SUGGESTION ===== */
+.ask-box {
+  background-color: var(--blue-light);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue-primary);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.panel-desc {
+  font-size: 12px;
+  color: var(--text-gray);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ask-box button {
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.15s ease;
+}
+
+.ask-box .btn-blue {
+  background-color: var(--blue-accent);
+  color: #ffffff;
+}
+
+.ask-box .btn-blue:hover {
+  background-color: #1d4ed8;
+}
+
+.ask-box .btn-outline {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: var(--text-gray);
+}
+
+.ask-box .btn-outline:hover {
+  background-color: #f1f5f9;
+  color: var(--text-dark);
+}
+
+.ask-box .btn-icon {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  width: 34px;          /* Mengunci ukuran kotak tombolnya */
+  height: 32px;         /* Mengunci tinggi kotak tombolnya */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== CUSTOM IMAGE ICONS MANAGEMENT ===== */
+/* Mengatur gambar ikon lampu di samping judul rekomendasi */
+.panel-title .img-icon-title {
+  width: 18px !important;       /* Paksa ukuran lebar 18px */
+  height: 18px !important;      /* Paksa ukuran tinggi 18px */
+  max-width: 18px !important;
+  max-height: 18px !important;
+  object-fit: contain;          /* Gambar tidak gepeng atau melar */
+  margin-right: 8px;            /* Jarak aman ke teks sebelah kanan */
+  display: inline-block;
+  vertical-align: middle;       /* Sejajar lurus di tengah teks */
+}
+
+/* Mengatur gambar ikon reset di dalam tombol lingkaran refresh */
+.btn-icon .img-icon-btn {
+  width: 14px !important;       /* Paksa ukuran lebar gambar 14px */
+  height: 14px !important;      /* Paksa ukuran tinggi gambar 14px */
+  max-width: 14px !important;
+  max-height: 14px !important;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;               /* Ikon berada tepat di tengah-tengah tombol */
+}
+
+/* ===== STRENGTH INDICATOR METER ===== */
+.meter {
+  margin-bottom: 24px;
+}
+
+.meter-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-gray);
+  margin-bottom: 6px;
+}
+
+.meter-bar {
+  width: 100%;
+  height: 6px;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 4px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.meter-warning {
+  font-size: 11.5px;
+  color: var(--text-gray);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* ===== ACTIONS BUTTONS & MESSAGES ===== */
+.btn-main {
+  width: 100%;
+  background-color: var(--blue-primary);
+  color: #ffffff;
+  border: none;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-main:hover {
+  background-color: #172554;
+}
+
+/* Status Notifications */
+.result {
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.result.ok {
+  color: #15803d;
+  padding: 10px;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.result.err {
+  color: #b91c1c;
+  padding: 10px;
+  background-color: #fef2f2;
+  border: 1px solid #fee2e2;
+}
+
+/* Footer text */
+footer {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
